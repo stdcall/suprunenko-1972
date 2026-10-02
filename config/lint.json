@@ -1,0 +1,19 @@
+{
+  "max_line_length": 80,
+  "chapter_files": "content/(?:[0-9]{2}-[a-z0-9-]+|chapters/[0-9]{2})\\.typ",
+  "cited_helpers": [
+    "bib-item"
+  ],
+  "literal_references": {
+    "content/06-rings-and-division-rings.typ": {
+      "§ 3": "External reference to Kurosh1962, chapter 5, section 3."
+    },
+    "content/00-preface.typ": {
+      "§ 7": "The preface explains the numbering using an example, not a reference.",
+      "7.5": "The preface explains the numbering using an example.",
+      "7.5.1": "The preface explains the numbering using an example.",
+      "5.1": "The preface explains the numbering using an example."
+    }
+  },
+  "local_markup": {}
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "file": "checks/lean/Suprunenko1972/RegularRepresentations.lean",
+    "declarations": [
+      "Suprunenko1972.left_faithful",
+      "Suprunenko1972.right_faithful",
+      "Suprunenko1972.left_composition",
+      "Suprunenko1972.right_composition",
+      "Suprunenko1972.centralizer_of_left",
+      "Suprunenko1972.centralizer_of_right",
+      "Suprunenko1972.regular_equivalence_iff_commutative"
+    ],
+    "book": "§ 1, теоремы 3 и 4: регулярные представления полугруппы с единицей, их точность, гомоморфность и инверсная гомоморфность, взаимные централизаторы; эквивалентность левого и правого представлений равносильна коммутативности.",
+    "limitations": "M — произвольный моноид, σ_a(x)=a*x и τ_a(x)=x*a. Равенство отображений проверяется экстенсионально. Условие эквивалентности — биективность γ и γ(a*x)=γ(x)*a. Конечность, сокращение и обратимость элементов не предполагаются. Следствия о максимальных коммутативных подполугруппах и абелевых подгруппах здесь отдельно не формализованы.",
+    "passages": [
+      "th:mappings-regular-centralizers",
+      "th:mappings-regular-equivalence"
+    ]
+  },
+  {
+    "file": "checks/lean/Suprunenko1972/Transvections.lean",
+    "declarations": [
+      "Suprunenko1972.shear_add",
+      "Suprunenko1972.shear_smul",
+      "Suprunenko1972.shear_composition",
+      "Suprunenko1972.shear_parameter_injective",
+      "Suprunenko1972.shear_bijective",
+      "Suprunenko1972.shear_classification"
+    ],
+    "book": "§ 7, теорема 1: трансвекции с фиксированной гиперплоскостью при свободном циклическом прямом дополнении, закон композиции и параметризация аддитивной группой гиперплоскости.",
+    "limitations": "M представлен как P×R, где R — произвольное кольцо с единицей, P — левый R-модуль. Правый Δ-модуль книги трактуется как левый модуль над противоположным кольцом. Проверены линейность, биективность, композиция и классификация всех линейных отображений, тождественных на P и на факторе M/P. Перенос произвольного заданного прямого разложения в произведение и теорема 2 о централизаторе не формализованы.",
+    "passages": [
+      "th:transvection-additive-hyperplane",
+      "eq:transvection-hyperplane"
+    ]
+  }
+]

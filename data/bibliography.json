@@ -1,0 +1,463 @@
+[
+  {
+    "author": "Артин Э.",
+    "keys": [
+      "Artin1969"
+    ]
+  },
+  {
+    "author": "Ауслендер Л. (Auslander L.)",
+    "keys": [
+      "Auslander1967"
+    ]
+  },
+  {
+    "author": "Басс Х. (Bass H.)",
+    "keys": [
+      "Bass1964a"
+    ]
+  },
+  {
+    "author": "Басс Х., Лазар М., Серр Ж.-П. (Bass H., Lazard M., Serre J.-P.)",
+    "keys": [
+      "Bass1964b"
+    ]
+  },
+  {
+    "author": "Басс Х., Милнор Дж., Серр Ж.-П.",
+    "keys": [
+      "Bass1970"
+    ]
+  },
+  {
+    "author": "Бернсайд В. (Burnside W.)",
+    "keys": [
+      "Burnside1902",
+      "Burnside1905",
+      "Burnside1908"
+    ]
+  },
+  {
+    "author": "Борель А. (Borel A.)",
+    "keys": [
+      "Borel1956"
+    ]
+  },
+  {
+    "author": "Брауэр Р., Фейт В. (Brauer R., Feit W.)",
+    "keys": [
+      "Brauer1966"
+    ]
+  },
+  {
+    "author": "Бреннер Дж. (Brenner J. L.)",
+    "keys": [
+      "Brenner1960"
+    ]
+  },
+  {
+    "author": "Бурбаки Н.",
+    "keys": [
+      "Bourbaki1962"
+    ]
+  },
+  {
+    "author": "Бэр Р.",
+    "keys": [
+      "Baer1955"
+    ]
+  },
+  {
+    "author": "Ван-дер-Варден Б. Л. (Van der Waerden B. L.)",
+    "keys": [
+      "VanDerWaerden1947",
+      "VanDerWaerden1948",
+      "VanDerWaerden1935"
+    ]
+  },
+  {
+    "author": "Верфриц Б. (Wehrfritz B. A. F.)",
+    "keys": [
+      "Wehrfritz1968a",
+      "Wehrfritz1968b"
+    ]
+  },
+  {
+    "author": "Вольвачев Р. Т.",
+    "keys": [
+      "Volvachev1963",
+      "Volvachev1966"
+    ]
+  },
+  {
+    "author": "Гаращук М. С.",
+    "keys": [
+      "Garashchuk1960a"
+    ]
+  },
+  {
+    "author": "Гаращук М. С., Супруненко Д. А.",
+    "keys": [
+      "Garashchuk1960b"
+    ]
+  },
+  {
+    "author": "Голод Е. С.",
+    "keys": [
+      "Golod1964"
+    ]
+  },
+  {
+    "author": "Грюн О. (Grün O.)",
+    "keys": [
+      "Gruen1936"
+    ]
+  },
+  {
+    "author": "Диксон Дж. (Dixon J. D.)",
+    "keys": [
+      "Dixon1964",
+      "Dixon1968"
+    ]
+  },
+  {
+    "author": "Диксон Л. Е. (Dickson L. E.)",
+    "keys": [
+      "Dickson1901"
+    ]
+  },
+  {
+    "author": "Дирихле Л.",
+    "keys": [
+      "Dirichlet1936"
+    ]
+  },
+  {
+    "author": "Дьедонне Ж. (Diedonné J.)",
+    "keys": [
+      "Dieudonne1943",
+      "Dieudonne1955",
+      "Dieudonne1958"
+    ]
+  },
+  {
+    "author": "Жаврид Г. П.",
+    "keys": [
+      "Zhavrid1967"
+    ]
+  },
+  {
+    "author": "Жордан К. (Jordan C.)",
+    "keys": [
+      "Jordan1868",
+      "Jordan1870",
+      "Jordan1878"
+    ]
+  },
+  {
+    "author": "Залесский А. Е.",
+    "keys": [
+      "Zalesskii1963a",
+      "Zalesskii1963b",
+      "Zalesskii1967"
+    ]
+  },
+  {
+    "author": "Иванюта И. Д.",
+    "keys": [
+      "Ivanyuta1963",
+      "Ivanyuta1966"
+    ]
+  },
+  {
+    "author": "Калужнин Л. А. (Kaloujnine L.)",
+    "keys": [
+      "Kaloujnine1945",
+      "Kaloujnine1946",
+      "Kaloujnine1948"
+    ]
+  },
+  {
+    "author": "Капланский И.",
+    "keys": [
+      "Kaplansky1959"
+    ]
+  },
+  {
+    "author": "Каргаполов М. И.",
+    "keys": [
+      "Kargapolov1962",
+      "Kargapolov1967"
+    ]
+  },
+  {
+    "author": "Кегель О. (Kegel O. H.)",
+    "keys": [
+      "Kegel1969"
+    ]
+  },
+  {
+    "author": "Клингенберг В. (Klingenberg W.)",
+    "keys": [
+      "Klingenberg1962"
+    ]
+  },
+  {
+    "author": "Клиффорд А. (Clifford A. H.)",
+    "keys": [
+      "Clifford1937"
+    ]
+  },
+  {
+    "author": "Колчин Е. Р. (Kolchin E. R.)",
+    "keys": [
+      "Kolchin1948"
+    ]
+  },
+  {
+    "author": "Курош А. Г.",
+    "keys": [
+      "Kurosh1967",
+      "Kurosh1962"
+    ]
+  },
+  {
+    "author": "Кэртис Ч., Райнер И.",
+    "keys": [
+      "Curtis1969"
+    ]
+  },
+  {
+    "author": "Ленг С.",
+    "keys": [
+      "Lang1968"
+    ]
+  },
+  {
+    "author": "Максвелл Г. (Maxwell G.)",
+    "keys": [
+      "Maxwell1970"
+    ]
+  },
+  {
+    "author": "Мальцев А. И.",
+    "keys": [
+      "Malcev1940",
+      "Malcev1941",
+      "Malcev1951",
+      "Malcev1970a",
+      "Malcev1970b"
+    ]
+  },
+  {
+    "author": "Меннике И. (Mennice I.)",
+    "keys": [
+      "Mennicke1965"
+    ]
+  },
+  {
+    "author": "Мерзляков Ю. И.",
+    "keys": [
+      "Merzlyakov1964",
+      "Merzlyakov1966",
+      "Merzlyakov1970"
+    ]
+  },
+  {
+    "author": "Милнор Дж.",
+    "keys": [
+      "Milnor1967"
+    ]
+  },
+  {
+    "author": "Нисневич В. Л.",
+    "keys": [
+      "Nisnevich1940"
+    ]
+  },
+  {
+    "author": "Новиков П. С., Адян С. И.",
+    "keys": [
+      "Novikov1968"
+    ]
+  },
+  {
+    "author": "Платонов В. П.",
+    "keys": [
+      "Platonov1962",
+      "Platonov1963a",
+      "Platonov1963b",
+      "Platonov1963c",
+      "Platonov1963d",
+      "Platonov1963e",
+      "Platonov1964",
+      "Platonov1965",
+      "Platonov1963f",
+      "Platonov1966a",
+      "Platonov1966b",
+      "Platonov1966c",
+      "Platonov1967",
+      "Platonov1969"
+    ]
+  },
+  {
+    "author": "Платонов В. П., Залесский А. Е.",
+    "keys": [
+      "Platonov1966d"
+    ]
+  },
+  {
+    "author": "Плоткин Б. И.",
+    "keys": [
+      "Plotkin1954a",
+      "Plotkin1954b",
+      "Plotkin1963",
+      "Plotkin1966"
+    ]
+  },
+  {
+    "author": "Просесси К. (Procesi C.)",
+    "keys": [
+      "Procesi1966"
+    ]
+  },
+  {
+    "author": "Райнер И. (Reiner I.)",
+    "keys": [
+      "Reiner1958"
+    ]
+  },
+  {
+    "author": "Розенберг А. (Rosenberg A.)",
+    "keys": [
+      "Rosenberg1958"
+    ]
+  },
+  {
+    "author": "Сельберг А.",
+    "keys": [
+      "Selberg1962"
+    ]
+  },
+  {
+    "author": "Серр Ж.-П.",
+    "keys": [
+      "Serre1970"
+    ]
+  },
+  {
+    "author": "Суон Р. Г. (Swan R. G.)",
+    "keys": [
+      "Swan1967"
+    ]
+  },
+  {
+    "author": "Супруненко Д. А.",
+    "keys": [
+      "Suprunenko1947",
+      "Suprunenko1951",
+      "Suprunenko1952",
+      "Suprunenko1953",
+      "Suprunenko1954a",
+      "Suprunenko1954b",
+      "Suprunenko1955",
+      "Suprunenko1958a",
+      "Suprunenko1960a",
+      "Suprunenko1962a",
+      "Suprunenko1962b",
+      "Suprunenko1964a",
+      "Suprunenko1965a",
+      "Suprunenko1965b",
+      "Suprunenko1966a",
+      "Suprunenko1963a",
+      "Suprunenko1962c",
+      "Suprunenko1964b",
+      "Suprunenko1965c",
+      "Suprunenko1968",
+      "Suprunenko1967",
+      "Suprunenko1969",
+      "Suprunenko1970"
+    ]
+  },
+  {
+    "author": "Супруненко Д. А., Апатенок Р. Ф.",
+    "keys": [
+      "Suprunenko1959",
+      "Suprunenko1961"
+    ]
+  },
+  {
+    "author": "Супруненко Д. А., Гаращук М. С.",
+    "keys": [
+      "Suprunenko1962d",
+      "Suprunenko1962e"
+    ]
+  },
+  {
+    "author": "Супруненко Д. А., Жаврид Г. П.",
+    "keys": [
+      "Suprunenko1958b"
+    ]
+  },
+  {
+    "author": "Супруненко Д. А., Платонов В. П.",
+    "keys": [
+      "Suprunenko1963b"
+    ]
+  },
+  {
+    "author": "Супруненко Д. А., Тышкевич Р. И.",
+    "keys": [
+      "Suprunenko1966b",
+      "Suprunenko1960b"
+    ]
+  },
+  {
+    "author": "Уир А. И. (Weir A. J.)",
+    "keys": [
+      "Weir1955"
+    ]
+  },
+  {
+    "author": "Фейт В., Томпсон Дж. (Feit W., Thompson J.)",
+    "keys": [
+      "Feit1963"
+    ]
+  },
+  {
+    "author": "Холл М.",
+    "keys": [
+      "Hall1962"
+    ]
+  },
+  {
+    "author": "Холл Ф.",
+    "keys": [
+      "Hall1968"
+    ]
+  },
+  {
+    "author": "Хупперт Б. (Huppert B.)",
+    "keys": [
+      "Huppert1957"
+    ]
+  },
+  {
+    "author": "Цассенхауз Х. (Zassenhaus H.)",
+    "keys": [
+      "Zassenhaus1938"
+    ]
+  },
+  {
+    "author": "Шмидт О. Ю.",
+    "keys": [
+      "Schmidt1959"
+    ]
+  },
+  {
+    "author": "Шур И. (Schur I.)",
+    "keys": [
+      "Schur1911"
+    ]
+  }
+]

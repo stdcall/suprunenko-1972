@@ -319,7 +319,7 @@ def line_of(text, offset):
 NAME = r'(?=[a-z0-9-]*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*'
 LABEL_FORMS = {prefix: NAME for prefix in (
     'ch', 'sec', 'ss', 'pr', 'th', 'lem', 'prop', 'cor', 'exc', 'hint', 'exm',
-    'eq', 'tab', 'fig', 'front', 'def')}
+    'eq', 'tab', 'fig', 'front', 'def', 'claim')}
 LABEL_FORMS |= {
     # Bibliography keys: surname of the first author and year, a/b/c for
     # one author and year (Borel1956, Dynkin1952a); references.bib.
@@ -329,15 +329,18 @@ LABEL_FORMS |= {
     # (numbering.typ).
     'index-mark': r'',
     'numbered': r'',
+    'bibliography-entry': r'',
 }
 # Labels that the helpers set; the chapter files write all others at their
 # objects.
-SET_BY_HELPERS = ('index-mark', 'numbered')
+SET_BY_HELPERS = ('index-mark', 'numbered', 'bibliography-entry')
 # Environments of the numbered families and the prefix of their labels.
 ENVIRONMENTS = {'problem': 'pr', 'theorem': 'th', 'lemma': 'lem',
                 'proposition': 'prop', 'corollary': 'cor', 'example': 'exm',
                 'eg': 'exm', 'exercise': 'exc', 'table-section': 'tab',
                 'book-figure': 'fig', 'formula-item': 'eq', 'bib-item': 'bib',
+                'symbolic-formula': 'eq',
+                'symbolic-claim': 'claim',
                 'as-corollary': 'cor', 'as-problem': 'pr'}
 # String wrappers of references that the chapter files used before native
 # references (rule T018).
@@ -354,7 +357,7 @@ HEADING_PREFIX = {1: 'ch', 2: 'sec', 3: 'ss'}
 
 
 def label_problem(name):
-    if name in ('index-mark', 'numbered'):
+    if name in SET_BY_HELPERS:
         return None
     prefix, _, rest = name.partition(':')
     if prefix not in LABEL_FORMS:
@@ -649,7 +652,8 @@ def numbering_source_checks(path, text, kinds, ends):
         arguments = ''
         if text[m.end():m.end() + 1] == '(':
             arguments = text[m.end() + 1:closing(text, kinds, m.end())]
-        if re.match(r'\s*(?:[0-9]|"|none\b)', arguments):
+        if name not in ('symbolic-formula', 'symbolic-claim') \
+                and re.match(r'\s*(?:[0-9]|"|none\b)', arguments):
             add('T017', m.start(), f'#{name} takes no number: the number is '
                 f'counted; write #{name}[…] <{ENVIRONMENTS[name]}:key>')
             continue
@@ -1029,7 +1033,7 @@ def semantic_checks(data, config, root, final, static_labels,
             f'{sources}')
     for name, count in Counter(labels).items():
         if count > 1 and name not in static_labels \
-                and name not in ('index-mark', 'numbered'):
+                and name not in SET_BY_HELPERS:
             add('T010', None, f'Label <{name}> is set {count} times')
     findings.extend(coverage_checks(data, static_labels, final))
     # References to labels that no chapter file writes.
@@ -1097,6 +1101,18 @@ def tool_versions(root=ROOT):
             for name in settings(root)['tool_versions']}
 
 
+METADATA_VALUE = '''{
+  let value = it.value
+  if type(value) == dictionary {
+    value.pairs().map(((key, item)) => (key,
+      if key in ("position", "target-position") and type(item) == location {
+        item.position()
+      } else { item },
+    )).to-dict()
+  } else { value }
+}'''
+
+
 EXPRESSION = '''(
   headings: query(heading).map(it => (
     label: it.at("label", default: none), level: it.level,
@@ -1106,9 +1122,9 @@ EXPRESSION = '''(
     .map(it => (label: it.at("label", default: none), block: it.block,
       numbered: it.numbering != none, position: it.location().position())),
   metadata: query(metadata).map(it => (
-    label: it.at("label", default: none), value: it.value,
+    label: it.at("label", default: none), value: METADATA_VALUE,
     position: it.location().position())),
-)'''
+)'''.replace('METADATA_VALUE', METADATA_VALUE)
 
 
 # For each label written in the chapter files: how often it is set and the

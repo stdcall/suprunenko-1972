@@ -9,9 +9,10 @@ point, `/XYZ 0 300 null` to the heading), so the left edge comes from
 `pdf_navigation.outline_left` in config/project.json, 0. Zoom stays null:
 the view keeps its scale.
 
-Page labels are Typst's own, from `page(numbering: ...)`: the cover without
-a number, front matter in roman numerals, the text in arabic from 1. They are
-validated, not rewritten.
+Page labels are Typst's own, from `page(numbering: ...)`: the cover has no
+number; the title and its verso count as 1 and 2 with hidden folios, and
+the contents continue the arabic sequence. Labels are validated, not
+rewritten.
 
 Typst does not see system fonts; a Typst font warning fails the build, and
 every PDF is checked to contain no font other than those in the book's font
@@ -316,8 +317,10 @@ def normalize_outlines(raw, output, *, label, book=True, references=(), chapter_
         assert len(before.get('/Annots', [])) == len(after.get('/Annots', []))
     text = '\n'.join(p.extract_text() for p in checked.pages)
     phrases = settings().get('required_text', []) if book else []
+    normalized_text = re.sub(r'\s+', ' ', text).casefold()
     for phrase in phrases:
-        assert phrase in text, f'Required text missing from the PDF: {phrase}'
+        assert phrase.casefold() in normalized_text, \
+            f'Required text missing from the PDF: {phrase}'
     assert '\N{REPLACEMENT CHARACTER}' not in text and '\x00' not in text
     assert sum(len(p.images) for p in checked.pages) == 0, \
         'Unexpected raster image in the new setting'

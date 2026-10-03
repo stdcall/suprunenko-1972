@@ -4,3 +4,4 @@
 #include "../02-transitivity.typ"
 #include "../03-imprimitivity.typ"
 #include "../04-regular-normal-subgroups.typ"
+#include "../05-nilpotent-permutation-groups.typ"

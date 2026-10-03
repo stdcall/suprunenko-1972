@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from project import settings, editor_settings, tool_env
 from build import normalize_outline_destinations, check_fonts
+from lint_typst import METADATA_VALUE
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NullObject
 
@@ -24,7 +25,7 @@ PREFIX = '''#import "/content/book-style.typ": *
 def evaluate(source):
     result = subprocess.run([
         'typst', 'eval', '--root', str(ROOT), '--in', '-',
-        'query(metadata).map(it => it.value)', '--format', 'json'],
+        'query(metadata).map(it => ' + METADATA_VALUE + ')', '--format', 'json'],
         input=PREFIX + source, capture_output=True, text=True,
         env=tool_env(ROOT), cwd=ROOT, check=True)
     return json.loads(result.stdout)
@@ -64,7 +65,11 @@ $ x = 1 $ <eq:first>
         self.assertEqual(lemmas, [[1, 1]])
 
     def test_bibliography_author_reset(self):
-        rows = evaluate('''#bib-author[Первый]
+        rows = evaluate('''Ссылка @bib:First1901.
+#pagebreak()
+Ссылка @bib:Second1900.
+#pagebreak()
+#bib-author[Первый]
 #bib-item[Один.] <bib:First1900>
 #bib-item[Два.] <bib:First1901>
 #bib-author[Второй]
@@ -74,7 +79,14 @@ $ x = 1 $ <eq:first>
         self.assertEqual([r['number'] for r in rows if r.get('family') == 'bib'],
                          [[1], [2], [1]])
         self.assertEqual([r['printed'] for r in rows
-                          if r.get('kind') == 'cross-reference'], ['2', '1'])
+                          if r.get('kind') == 'cross-reference'],
+                         ['2', '1', '2', '1'])
+        back = [r for r in rows if r.get('kind') == 'page-reference']
+        self.assertEqual([(r['target'], r['printed']) for r in back],
+                         [('bibliography-backlink:bib:First1901', '1'),
+                          ('bibliography-backlink:bib:First1901', '3'),
+                          ('bibliography-backlink:bib:Second1900', '2'),
+                          ('bibliography-backlink:bib:Second1900', '3')])
 
     def test_corollary_to_explicit_lemma(self):
         rows = evaluate('''= Глава
@@ -87,6 +99,45 @@ $ x = 1 $ <eq:first>
 ''')
         self.assertEqual([r['number'] for r in rows if r.get('family') == 'cor'],
                          [[1, 1, 1], [1, 1, 2], [1, 2, 1]])
+
+    def test_symbolic_formulas_keep_equation_sequence(self):
+        rows = evaluate('''= Глава
+== Один
+$ x=1 $ <eq:first>
+#symbolic-formula("α")[$ A=B $] <eq:series>
+#symbolic-formula("α₁")[$ A=C $] <eq:second-series>
+$ x=2 $ <eq:second>
+@eq:first, @eq:series, @eq:second-series, @eq:second
+''')
+        self.assertEqual([r['number'] for r in rows if r.get('family') == 'eq'],
+                         [[1, 1], [1, 'α'], [1, 'α₁'], [1, 2]])
+        self.assertEqual([r['printed'] for r in rows
+                          if r.get('kind') == 'cross-reference'],
+                         ['1', 'α', 'α₁', '2'])
+
+    def test_symbolic_claim_preserves_statement_and_formula_counters(self):
+        rows = evaluate('''= Глава
+== Один
+#theorem[Первый.] <th:first>
+$ x=1 $ <eq:first>
+#proof[
+Доказательство.
+#symbolic-claim("*")[Утверждение.] <claim:auxiliary>
+Продолжаем, используя @claim:auxiliary.
+]
+#theorem[Второй.] <th:second>
+$ x=2 $ <eq:second>
+@claim:auxiliary, @th:second, @eq:second
+''')
+        self.assertEqual([r['number'] for r in rows if r.get('family') == 'claim'],
+                         [[1, '*']])
+        self.assertEqual([r['number'] for r in rows if r.get('family') == 'th'],
+                         [[1, 1], [1, 2]])
+        self.assertEqual([r['number'] for r in rows if r.get('family') == 'eq'],
+                         [[1, 1], [1, 2]])
+        self.assertEqual([r['printed'] for r in rows
+                          if r.get('kind') == 'cross-reference'],
+                         ['*', '*', '2', '2'])
 
     def test_lettered_parts_follow_their_base(self):
         rows = evaluate('''= Глава
@@ -118,7 +169,7 @@ $ x = 1 $ <eq:first>
 Ещё @bib:First1900.
 #pagebreak()
 #bib-author[Первый]
-#bib-item[Запись.] <bib:First1900>
+#bib-item[Запись с собственной ссылкой @bib:First1900.] <bib:First1900>
 #subject-index()
 ''')
         pages = [r for r in rows if r.get('kind') == 'page-reference']
@@ -138,14 +189,32 @@ $ x = 1 $ <eq:first>
 == Два
 = Второй
 == Три
+= Третий
+== Четыре
+= Четвёртый
+== Пять
+= Пятый
+== Шесть
+= Шестой
+== Семь
+= Седьмой
+== Восемь
 '''
-            subprocess.run(['typst', 'compile', '--root', str(ROOT), '-', str(pdf)],
-                           input=source, text=True, capture_output=True,
-                           env=tool_env(ROOT), check=True)
+            result = subprocess.run(
+                ['typst', 'compile', '--root', str(ROOT), '-', str(pdf)],
+                input=source, text=True, capture_output=True,
+                env=tool_env(ROOT), check=True)
+            self.assertNotIn('converge', result.stderr)
             reader = PdfReader(pdf)
             titles = [d.title for chapter in reader.outline if isinstance(chapter, list)
                       for d in chapter]
-            self.assertEqual(titles, ['§ 1 Один', '§ 2 Два', '§ 3 Три'])
+            self.assertEqual(titles, ['§ 1 Один', '§ 2 Два', '§ 3 Три',
+                                      '§ 4 Четыре', '§ 5 Пять', '§ 6 Шесть',
+                                      '§ 7 Семь', '§ 8 Восемь'])
+            chapters = [d.title for d in reader.outline if not isinstance(d, list)]
+            self.assertEqual(chapters, ['I Первый', 'II Второй', 'III Третий',
+                                       'IV Четвёртый', 'V Пятый', 'VI Шестой',
+                                       'VII Седьмой'])
             text = '\n'.join(page.extract_text() for page in reader.pages)
             for title in titles:
                 self.assertGreaterEqual(text.count(title), 2)

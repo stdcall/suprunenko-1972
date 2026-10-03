@@ -39,7 +39,7 @@
       let targets = marks
         .filter(it => it.value.path == path)
         .map(index-destination)
-        .sorted(key: it => it.position().page)
+        .sorted(key: it => it.page())
       let pages = targets.map(it => counter(page).at(it).first()).dedup()
       block(above: 0.2em, below: 0.2em, par(hanging-indent: 1.2em)[
         #index-caption(path, previous), #for (i, p) in pages.enumerate() {

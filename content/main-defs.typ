@@ -4,7 +4,7 @@
   kind: "source",
   file-page: n,
   printed-page: printed,
-  position: here().position(),
+  position: here(),
 ))]
 #let number-text(body) = text(weight: "semibold", style: "normal", body)
 #let reference-body(it) = context {
@@ -23,7 +23,7 @@
       str(number.last())
     }
   } else { number.map(str).join(".") }
-  let shown = if caption { it.supplement } else if prefix == "eq" {
+  let shown = if caption { it.supplement } else if prefix in ("eq", "claim") {
     [(#number-text(printed))]
   } else { number-text(printed) }
   let destination = if pending { none } else if (
@@ -36,8 +36,8 @@
     target: target,
     resolved: not pending,
     printed: printed,
-    position: here().position(),
-    target-position: if not pending { destination.position() },
+    position: here(),
+    target-position: destination,
   ))
   if pending { shown } else { link(destination, shown) }
 }
@@ -61,8 +61,8 @@
     resolved: true,
     printed: printed,
     description: printed,
-    position: here().position(),
-    target-position: location.position(),
+    position: here(),
+    target-position: location,
   ))
   link(location, printed)
 })
@@ -84,6 +84,7 @@
 #let Aff = group-name("Aff")
 #let SL = group-name("SL")
 #let Sp = group-name("Sp")
+#let U = group-name("U")
 #let PGL = group-name("PGL")
 #let PSL = group-name("PSL")
 #let Aut = math.op("Aut")
@@ -102,4 +103,4 @@
 
 #let card = math.op("card")
 
-#let Wr = math.op("Wr")
+#let Wr = sym.wreath

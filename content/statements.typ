@@ -95,7 +95,7 @@
       assert(refs.len() == 1, message: "A statement needs one base reference")
       numbered-record(refs.first())
     }
-    record(family, number: if part != none {
+    let semantic-record = record(family, number: if part != none {
       (
         place-key(here()).at(1),
         str(if parent == none { family-counter(family).get().first() } else {
@@ -117,8 +117,33 @@
         title != none
       ) [ (#title)].]
     set par(first-line-indent: (amount: 1.25em, all: true))
+    let children = if body.func() == [].func() and not body.has("label") {
+      body.children
+    } else { (body,) }
+    let opening = none
+    for (i, item) in children.enumerate() {
+      if item.func() == math.equation and item.block {
+        opening = i
+        break
+      }
+      if (
+        item.func() in (parbreak, block, enum, list, table, heading, pagebreak)
+      ) {
+        break
+      }
+    }
     text(style: if italic { "italic" } else { "normal" })[
-      #text(style: "normal", weight: "bold", head) #body
+      #if opening == none {
+        [#semantic-record#text(style: "normal", weight: "bold", head) #body]
+      } else {
+        block(sticky: true, above: 0pt)[
+          #par[
+            #semantic-record#(text(style: "normal", weight: "bold", head) + [ ])
+            #children.slice(0, opening).join()
+          ]
+        ]
+        children.slice(opening).join()
+      }
     ]
   }
   parbreak()
@@ -137,10 +162,12 @@
   statement-space
 }
 #let numbered-display(it) = {
-  family-counter("eq").step()
+  if it.numbering == none { family-counter("eq").step() }
   context {
-    record("eq")
-    let n = family-counter("eq").get().first()
+    let n = if it.numbering == none {
+      family-counter("eq").get().first()
+    } else { numbering(it.numbering, 1) }
+    record("eq", number: (place-key(here()).at(1), n))
     math.equation(
       block: true,
       numbering: _ => text(style: "normal")[(#n)],
@@ -148,4 +175,17 @@
       it.body,
     )
   }
+}
+
+#let symbolic-formula(mark, body) = {
+  assert(mark.match(regex("^[α-ω][₀-₉]?$")) != none)
+  math.equation(block: true, numbering: _ => mark, body)
+}
+
+#let symbolic-claim(mark, body) = {
+  assert(mark == "*")
+  block(above: 0.3em, below: 0.3em)[
+    #context record("claim", number: (place-key(here()).at(1), mark))
+    #text(weight: "bold")[(#mark)] #body
+  ]
 }

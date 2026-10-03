@@ -15,7 +15,14 @@
 #include "00-preface.typ"
 
 #include "chapters/01.typ"
+#include "chapters/02.typ"
+#include "chapters/03.typ"
+#include "chapters/04.typ"
+#include "chapters/05.typ"
+#include "chapters/06.typ"
+#include "chapters/07.typ"
 
 #include "80-bibliography.typ"
+#include "81-editorial-bibliography.typ"
 #heading(level: 1, numbering: none)[Предметный указатель]
 #subject-index()

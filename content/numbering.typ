@@ -1,6 +1,15 @@
 // Chapters, sections, and each statement family use independent counters.
 #let section-counter = counter("section")
 #let family-counter(family) = counter("numbered:" + family)
+#let bibliography-author-counter = counter("bibliography-author")
+
+// Cyrillic item numbering follows the Russian alphabet without ё.
+#let cyrillic-item(number) = {
+  let alphabet = "абвгдежзийклмнопрстуфхцчшщъыьэюя".clusters()
+  assert(number > 0 and number <= alphabet.len())
+  alphabet.at(number - 1) + ")"
+}
+
 #let place-key(location) = (
   counter(heading).at(location).at(0, default: 0),
   section-counter.at(location).first(),
@@ -8,11 +17,10 @@
 )
 #let restart-counters(level) = {
   if level == 1 {
-    context counter(heading).update((
-      counter(heading).get().first(),
-      section-counter.get().first(),
-      0,
-    ))
+    context {
+      let section = section-counter.get().first()
+      counter(heading).update((..n) => (n.pos().first(), section, 0))
+    }
   }
   if level == 2 {
     section-counter.step()
@@ -37,6 +45,7 @@
   kind: "numbered",
   family: family,
   level: level,
+  group: if family == "bib" { bibliography-author-counter.get().first() },
   number: if number == none { object-number(family, here()) } else { number },
 ))<numbered>]
 #let record-number(record) = record.value.number

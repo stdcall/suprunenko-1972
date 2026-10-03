@@ -1,7 +1,10 @@
 {
   "entry": "content/main.typ",
   "output": "build/suprunenko-1972.pdf",
-  "stage": "draft",
+  "stage": "final",
+  "prose": {
+    "checker": "vale"
+  },
   "pdf_navigation": {
     "outline_left": 0
   },

@@ -3,8 +3,9 @@
 #import "statements.typ": numbered-display
 #import "russian-typography.typ": russian-typography
 #let book-fonts(body) = {
-  set text(font: "Libertinus Serif", lang: "ru")
+  set text(font: ("Libertinus Serif", "STIX Two Math"), lang: "ru")
   show math.equation: set text(font: "STIX Two Math")
+  show "ⱼ": sub[j]
   body
 }
 #let formula-rules(body) = {
@@ -12,9 +13,17 @@
     show ":": math.class("punctuation", ":")
     show "≥": sym.gt.eq.slant
     show "≤": sym.lt.eq.slant
-    it
+    if it.block {
+      layout(size => {
+        let natural = measure(it).width
+        if natural > size.width {
+          scale(100% * (size.width / natural), reflow: true, it)
+        } else { it }
+      })
+    } else { it }
   }
   set math.cases(gap: 0.6em)
+  set math.mat(delim: "[")
   show math.mat: math.display
   body
 }

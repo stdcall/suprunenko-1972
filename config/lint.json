@@ -5,6 +5,9 @@
     "bib-item"
   ],
   "literal_references": {
+    "content/11-stable-linear-group.typ": {
+      "§ 1": "External reference to Bass1964a, section 1."
+    },
     "content/06-rings-and-division-rings.typ": {
       "§ 3": "External reference to Kurosh1962, chapter 5, section 3."
     },

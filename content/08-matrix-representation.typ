@@ -203,7 +203,7 @@ $ M = P_j + u_j Delta $
 $ p_j = sum_(i != j) u_i lambda_i, quad lambda_i in Delta. $
 Следовательно, для любой трансвекции $tau_(p_j)$ из $K(P_j)$
 $ tau_(p_j) = product_(i != j) tau_(i j)(lambda_i). $
-Отсюда и из следствия~@cor:transvection-two-hyperplane-centralizer вытекает
+Отсюда и из следствия~@cor:transvection-basis-hyperplane-centralizer вытекает
 #lemma[
   Централизатор множества всех трансвекций вида $tau_(i j)(lambda)$ в группе
   $GL(M)$ совпадает с группой $H(M)$.
@@ -296,9 +296,9 @@ $GL(2, T)$ не есть коммутатор. #corollary(
   $
   Очевидно, что такой элемент обладает требуемыми свойствами.
 ]
-Заметим, что если $a in GL(n, Delta)$, то $s_(alpha beta)^(-1) a s_(alpha beta)$
-получается из $a$ перестановкой ее $alpha$-й и $beta$-й строк с последующим
-умножением $beta$-й строки на $-1$.
+Заметим, что если $a in GL(n, Delta)$, то $s_(alpha beta)^(-1) a$ получается из
+$a$ перестановкой ее $alpha$-й и $beta$-й строк с последующим умножением
+$beta$-й строки на $-1$.
 #source(75, printed: 72)
 Пусть $t$ — подстановка, действующая на множестве ${u_1, dots.c, u_n}$ базисных
 элементов модуля $M$. Подстановка $t$ однозначно продолжается до автоморфизма
@@ -512,7 +512,7 @@ _нормализуется_ подгруппой $B$ в группе $G$» в �
       <eq:matrix-affine-trivial-translation-intersection>
       то $G = chevron.l E_n, (0) chevron.r$.],
     [#source(80, printed: 77)
-      Если группа $G$ нормализуется группой
+      Если $n > 1$ и группа $G$ нормализуется группой
       $chevron.l SL(n, Delta), (0) chevron.r$, то
       $K = chevron.l E_n, Phi^n chevron.r$, где $Phi$ — левый идеал кольца
       $Delta$.],
@@ -527,16 +527,16 @@ _нормализуется_ подгруппой $B$ в группе $G$» в �
     (chevron.l h, b chevron.r)^(-1) (chevron.l E_n, a chevron.r)^(-1) =
     chevron.l E_n, (h - E_n) a chevron.r,
   $
-  откуда и вытекает (i). (ii) следует из (i). Действительно, если $A$
+  откуда и вытекает (i). (ii) следует из (i). Действительно, если $G$
   нормализуется группой $chevron.l E_n, Delta^n chevron.r$, то
-  $ K subset A inter chevron.l E_n, Delta^n chevron.r. $
+  $ K subset G inter chevron.l E_n, Delta^n chevron.r. $
   Если, сверх того, имеет место
   @eq:matrix-affine-trivial-translation-intersection, то, в силу (i),
   $
-    H = chevron.l E_n chevron.r, quad A subset chevron.l E_n, Delta^n chevron.r,
-    quad A = chevron.l E_n, (0) chevron.r.
+    H = chevron.l E_n chevron.r, quad G subset chevron.l E_n, Delta^n chevron.r,
+    quad G = chevron.l E_n, (0) chevron.r.
   $
-  Докажем (iii). Пусть $A$ нормализуется группой
+  Докажем (iii). Пусть $G$ нормализуется группой
   $chevron.l SL(n, Delta), (0) chevron.r$. В силу
   леммы~@lem:matrix-affine-translation-normalizer
   $chevron.l E_n, Delta^n chevron.r$ также нормализуется этой группой. Тогда и
